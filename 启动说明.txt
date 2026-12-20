@@ -1,0 +1,36 @@
+烽火山河 RTS · 运行说明
+================================
+
+【日常两步】
+1. 改完代码，双击 编译.bat（编译 core + desktop，末尾会打印 jar 的时间和大小）
+2. 双击 启动游戏.bat
+
+启动器只认一个文件：core\build\libs\core-0.1.0.jar
+每次编译都会覆盖它，所以永远是"最新那一个"，不需要再跑 installDist。
+
+【以前为什么会"代码改了、游戏没变"】
+旧启动器指向 desktop\build\install\desktop\lib\core-0.1.0.jar，
+那是 installDist 拷过去的副本，不重新 installDist 就一直是旧的。
+现在这一层已经绕开，install 目录只负责提供第三方 jar（libGDX/LWJGL）。
+
+【目录说明】
+runtime\                          随身 Java 运行时（不装 JDK 也能玩）
+core\build\libs\core-0.1.0.jar    唯一构建产物，含全部模型资源
+desktop\build\classes             桌面启动器 class
+desktop\build\install\desktop\lib 第三方 jar，只读，别手动改
+crash.log                         崩溃日志，出问题先看它
+_清理记录\                         历次删除/归档清单
+
+【什么时候才需要跑 installDist】
+换了 libGDX 版本或 gradle 依赖时，跑一次：
+    gradlew :desktop:installDist
+平时不用。
+
+【窗口化调试】
+用记事本打开 启动游戏.bat，在 java 那行前面加：
+    set FH_WINDOWED=1
+即可窗口化 1280×720 启动。
+
+【在 IDEA 里跑】
+不要点 main 方法旁的绿色三角（那是 IDEA 临时配置）。
+用右侧 Gradle 面板：desktop → Tasks → application → run。

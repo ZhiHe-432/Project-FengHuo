@@ -1,0 +1,24 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    api 'com.badlogicgames.gdx:gdx:1.13.1'
+    api 'com.badlogicgames.gdx:gdx-freetype:1.13.1'
+    compileOnly 'com.badlogicgames.gdx:gdx-backend-lwjgl3:1.13.1'
+}
+
+def fhResDir = project.findProperty('fhResourcesDir')
+    ?: System.getenv('FH_RES_DIR')
+    ?: '../../../20_美术资产/模型总库/01_游戏运行时资源'
+
+sourceSets {
+    main {
+        resources {
+            // 运行时资源库体积约 1.4 GB，不放入 Git 仓库。
+            // 本地构建时用 -PfhResourcesDir=<资源目录> 或环境变量 FH_RES_DIR 指定；
+            // 直接游玩请下载 GitHub Release 中的 Windows 可运行版（jar 已内置全部资源）。
+            srcDirs = [fhResDir]
+        }
+    }
+}

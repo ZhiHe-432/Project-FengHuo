@@ -1,0 +1,15 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+dependencies {
+    implementation project(':core')
+    implementation 'com.badlogicgames.gdx:gdx-backend-lwjgl3:1.13.1'
+    implementation 'com.badlogicgames.gdx:gdx-platform:1.13.1:natives-desktop'
+    implementation 'com.badlogicgames.gdx:gdx-freetype-platform:1.13.1:natives-desktop'
+}
+
+application {
+    mainClass = 'com.fenghuo.desktop.DesktopLauncher'
+}

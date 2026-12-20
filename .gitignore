@@ -1,43 +1,47 @@
-.gradle
+# ---- Gradle / 构建产物 ----
+.gradle/
 build/
-!gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**/build/
-!**/src/test/**/build/
-.kotlin
-
-### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
-*.iws
-*.iml
-*.ipr
+*/build/
+**/build/
 out/
-!**/src/main/**/out/
-!**/src/test/**/out/
+**/out/
+core/assets/
+core/build_old_stuck/
+harness/
+/com/
+*.class
 
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+# ---- IDEA 本地工作区（项目级 vcs.xml 保留，其余个人状态忽略） ----
+.idea/*
+!.idea/vcs.xml
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+# ---- 快照 / 备份 / 临时补丁脚本 ----
+snap_*.png
+*.before_*.java
+_ref/
+patch_*.py
+add_strings*.py
+check_objs.py
 
-### VS Code ###
-.vscode/
+# ---- 系统垃圾 ----
+Thumbs.db
+Desktop.ini
+*.log
 
-### Mac OS ###
-.DS_Store
+# ---- 本地运行存档（离线账号 / 备战方案） ----
+profile.properties
+plans.properties
+
+# ---- 临时备份 / 中间产物（不入库） ----
+*.bak
+*.bak_*
+*.bak.*
+*.blend1
+jartmp*.tmp
+*.tmp
+runtime/
+_patch_build/
+测试记录/
+resource_backup/
+models/**/staging/
+*_before_pack.obj

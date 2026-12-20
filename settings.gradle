@@ -1,0 +1,15 @@
+pluginManagement {
+    repositories {
+        maven { url = uri('https://maven.aliyun.com/repository/gradle-plugin') }
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'fenghuoshanhe'
+include 'core'
+include 'desktop'
+// 安卓端模块源码已就位，但默认不纳入同步：
+// 需要本机装好 Android SDK 34 后，把下面这行取消注释，再按 android/build.gradle 配置 AGP。
+// include 'android'

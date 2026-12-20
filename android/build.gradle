@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.fenghuo.android'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.fenghuo.android'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'src/main/AndroidManifest.xml'
+        }
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation 'com.badlogicgames.gdx:gdx-backend-android:1.13.1'
+    implementation 'com.badlogicgames.gdx:gdx-platform:1.13.1:natives-armeabi-v7a'
+    implementation 'com.badlogicgames.gdx:gdx-platform:1.13.1:natives-arm64-v8a'
+    implementation 'com.badlogicgames.gdx:gdx-freetype-platform:1.13.1:natives-armeabi-v7a'
+    implementation 'com.badlogicgames.gdx:gdx-freetype-platform:1.13.1:natives-arm64-v8a'
+}
